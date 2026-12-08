@@ -36,3 +36,11 @@ describe("activity identifiers", () => {
     expect(blob).not.toMatch(/answer key|solution:|answers:/);
   });
 });
+
+import { GLOSSARY } from "@/content/glossary/glossary";
+describe("glossary links", () => {
+  it("every mission concept has a glossary entry", () => {
+    const terms = new Set(GLOSSARY.map((t) => t.term.toLowerCase()));
+    for (const m of MISSIONS) for (const c of m.concepts) expect(terms.has(c)).toBe(true);
+  });
+});
