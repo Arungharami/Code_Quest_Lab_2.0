@@ -115,3 +115,17 @@ describe("practice mazes", () => {
     expect(coordLabel(open, { x: 2, y: 0 })).toBe("C3");
   });
 });
+
+import { getList, move as moveCmd, updateAt, updateList } from "@/lib/program-edit";
+describe("program editing", () => {
+  const p: Program = [{ type: "repeat", times: 2, body: moves("up", "right") }, { type: "move", dir: "left" }];
+  it("adds inside a loop body", () => {
+    const q = updateList(p, [0, "body"], (l) => [...l, { type: "move", dir: "down" }]);
+    expect(getList(q, [0, "body"])).toHaveLength(3);
+  });
+  it("removes and reorders commands", () => {
+    expect(updateAt(p, [1], () => null)).toHaveLength(1);
+    const q = moveCmd(p, [0, "body", 1], -1);
+    expect(getList(q, [0, "body"]).map((c) => (c.type === "move" ? c.dir : ""))).toEqual(["right", "up"]);
+  });
+});
