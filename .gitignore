@@ -1,0 +1,28 @@
+# dependencies / build
+node_modules/
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+next-env.d.ts
+
+# env and secrets
+.env
+.env.*
+!.env.example
+.vercel/
+
+# PRIVATE PUBLISHING MATERIAL — never commit (public repository)
+private/
+publishing-private/
+manuscript/
+answer-key/
+**/*answer-key*
+**/*Answer_Key*
+**/*Interior*.pdf
+**/*Cover*.pdf
+**/*_Interior*
+*.zip
+research/
