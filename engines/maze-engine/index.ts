@@ -121,7 +121,7 @@ export const PRACTICE_MAZES: Maze[] = [
     goal: { x: 5, y: 0 },
     obstacles: [{ x: 1, y: 4 }, { x: 2, y: 3 }, { x: 3, y: 2 }, { x: 4, y: 1 }],
     par: 10,
-    hint: "A staircase of puddles! A REPEAT block can carry the same pair of moves several times.",
+    hint: "A staircase of puddles blocks the middle. Try one REPEAT block to climb the left wall and another to roll along the top.",
   },
   {
     id: "garage-4",
